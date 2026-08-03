@@ -1,0 +1,207 @@
+:root {
+  --pink: #f7c8d8;
+  --deep: #b04a6a;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #fde6ee, #e6f0fd);
+}
+
+.view {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  text-align: center;
+  position: relative;
+}
+
+/* Scrolling letter views (Landing, Proposal) — one tall vintage sheet that
+   holds all paragraphs; you scroll down the paper itself. */
+.scroll-view {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3vh 1.2rem;
+  position: relative;
+}
+
+/* The letter: one long sheet of burnt paper, as tall as the text needs. The
+   paper photo tiles down the length so the texture repeats. */
+.letter-sheet {
+  width: min(95vw, 720px);
+  margin: 0 auto;
+
+  padding: 0;
+
+  background-image: url("../assets/paper/img.png");
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.letter-sheet--big {
+  transform: rotate(0.4deg);
+  width: min(94vw, 800px);
+}
+
+/* Coffee stains + fold creases blended over the paper, tiled down the sheet. */
+.letter-sheet-stains {
+  position: relative;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 26% 6% at 12% 8%, rgba(101, 67, 33, 0.32), transparent 72%),
+    radial-gradient(ellipse 20% 7% at 86% 22%, rgba(101, 67, 33, 0.26), transparent 70%),
+    radial-gradient(ellipse 30% 6% at 90% 60%, rgba(101, 67, 33, 0.28), transparent 70%),
+    radial-gradient(ellipse 22% 5% at 8% 78%, rgba(101, 67, 33, 0.24), transparent 70%),
+    radial-gradient(ellipse 16% 5% at 55% 94%, rgba(101, 67, 33, 0.18), transparent 65%),
+    linear-gradient(90deg, transparent calc(50% - 2px), rgba(58, 32, 14, 0.14) 50%, transparent calc(50% + 2px));
+}
+
+.letter-sheet-text {
+  position: relative;
+  z-index: 1;
+  color: #4a3826;
+  font-family: "Caveat", cursive;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.55;
+  text-align: left;
+  margin: 150px 50px 100px 50px;
+}
+
+.letter-sheet--big .letter-sheet-text {
+  font-size: 2rem;
+}
+
+.letter-sheet-text p + p {
+  margin-top: 1.2rem;
+}
+
+.letter-sheet-footer {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 110px;
+  display: flex;
+  justify-content: center;
+
+}
+
+/* Funky button */
+.funky-btn {
+  border: none;
+  cursor: pointer;
+  padding: 1rem 2.4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: white;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff6ea9, #ff9a6e, #ffd36e);
+  background-size: 200% 100%;
+  animation: shift 3s ease infinite;
+  box-shadow: 0 8px 24px rgba(255, 110, 169, 0.4);
+}
+
+@keyframes shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Question view */
+.playful-question h1 {
+  color: var(--deep);
+  max-width: 700px;
+}
+
+.tease {
+  color: var(--deep);
+  font-style: italic;
+  font-size: 1.1rem;
+}
+
+.question-buttons {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.yes-btn {
+  position: relative;
+  z-index: 10;
+  border: none;
+  cursor: pointer;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  border-radius: 16px;
+  background: #ff6ea9;
+  transition: transform 0.25s ease;
+  box-shadow: 0 8px 24px rgba(255, 110, 169, 0.4);
+}
+
+.no-btn {
+  z-index: 5;
+  border: 2px solid #bbb;
+  cursor: pointer;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  border-radius: 16px;
+  background: white;
+  color: #888;
+  transition: top 0.35s ease, left 0.35s ease, opacity 0.35s ease;
+}
+
+.no-btn--hidden {
+  pointer-events: none;
+}
+
+/* Proposal collage */
+.photo-collage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.collage-frame {
+  position: absolute;
+  background: white;
+  padding: 8px 8px 20px;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(176, 74, 106, 0.2);
+  opacity: 0.75;
+}
+
+.collage-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+/* Celebration */
+.celebration-msg {
+  font-size: 3rem;
+  color: var(--deep);
+}
